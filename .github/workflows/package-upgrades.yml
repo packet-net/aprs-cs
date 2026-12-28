@@ -76,3 +76,10 @@ jobs:
           git commit -q -F "$RUNNER_TEMP/commit-msg.txt"
           git pull -q --rebase origin main
           git push origin HEAD:main
+
+      - name: report a failed full upgrade
+        if: steps.full.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "::error::full package upgrade failed; only the security fallback was committed. Check the failed full upgrade step for the normal upgrades that need fixing."
+          exit 1
