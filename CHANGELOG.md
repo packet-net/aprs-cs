@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 (2026-12-28)
+
+- Packet.Aprs now requires Packet.Core 0.59.0 (was 0.54.0). The public API is unchanged; the test snapshot was regenerated for PublicApiGenerator 11.5.4, which renders required members using C# `required` syntax.
+
 ## 1.4.0 (2026-11-25)
 
 Weather: text left after the fields that starts like a field (a letter APRS12c defines followed by a digit, or `t` then `-` and a digit), whether that field was read or not, is `WeatherComment` text, not a software type and unit: `t2h35` after a repeated `t` is the comment `t2h35`, while `hXYZ`, `e1ab` and `dP1x` stay a software type and unit (aprs-vectors#42). This holds in position, object, item and positionless reports. Data with such a software type and unit is refused `TextReadsAsField` by the read-back.
